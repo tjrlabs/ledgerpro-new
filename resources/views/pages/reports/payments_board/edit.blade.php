@@ -71,6 +71,7 @@
                                                 <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Cash Sales</th>
                                                 <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">PRE-GST Sales</th>
                                                 <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">GST Amount</th>
+                                                <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Subtotal</th>
                                                 <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">TDS</th>
                                                 <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Previous Balance</th>
                                                 <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Total Amount</th>
@@ -101,6 +102,9 @@
                                                     <td class="px-4 py-4 whitespace-nowrap text-center">
                                                         <div class="text-sm text-gray-900">{{ number_format($clientPayment->gst_amount, 2) }}</div>
                                                         <input type="hidden" name="clients[{{ $index }}][gst_amount]" value="{{ $clientPayment->gst_amount }}">
+                                                    </td>
+                                                    <td class="px-4 py-4 whitespace-nowrap text-center">
+                                                        <div class="text-sm text-gray-900 font-semibold">{{ number_format($clientPayment->cash_sales + $clientPayment->pre_gst_amount + $clientPayment->gst_amount, 2) }}</div>
                                                     </td>
                                                     <td class="px-4 py-4 whitespace-nowrap text-center">
                                                         <div class="text-sm text-gray-900">{{ number_format($clientPayment->tds, 2) }}</div>

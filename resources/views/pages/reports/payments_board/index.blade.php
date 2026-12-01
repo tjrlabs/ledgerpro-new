@@ -58,6 +58,7 @@
                                     <th class="py-3 px-6 text-center">Cash (INR)</th>
                                     <th class="py-3 px-6 text-center">Pre-GST (INR)</th>
                                     <th class="py-3 px-6 text-center">GST (INR)</th>
+                                    <th class="py-3 px-6 text-center">Subtotal (INR)</th>
                                     <th class="py-3 px-6 text-center">TDS (INR)</th>
                                     <th class="py-3 px-6 text-center">Total Amount</th>
                                     <th class="py-3 px-6 text-center">Prev Bal (INR)</th>
@@ -76,6 +77,7 @@
                                         <td class="py-3 px-6 text-center">{{ number_format($board->total_cash_sales ?? 0, 2) }}</td>
                                         <td class="py-3 px-6 text-center">{{ number_format($board->total_pre_gst_amount ?? 0, 2) }}</td>
                                         <td class="py-3 px-6 text-center">{{ number_format($board->total_gst_amount ?? 0, 2) }}</td>
+                                        <td class="py-3 px-6 text-center font-semibold">{{ number_format(($board->total_cash_sales ?? 0) + ($board->total_pre_gst_amount ?? 0) + ($board->total_gst_amount ?? 0), 2) }}</td>
                                         <td class="py-3 px-6 text-center">{{ number_format($board->total_tds ?? 0, 2) }}</td>
                                         <td class="py-3 px-6 text-center">{{ number_format($board->total_amount ?? 0, 2) }}</td>
                                         <td class="py-3 px-6 text-center">{{ number_format($board->total_previous_balance ?? 0, 2) }}</td>
